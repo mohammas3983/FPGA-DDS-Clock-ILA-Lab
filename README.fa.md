@@ -1,19 +1,35 @@
 <div dir="rtl">
 
-# آزمایش DDS Compiler، Clocking Wizard و System ILA روی FPGA
+<div align="center">
+  <img src="docs/banner.svg" alt="DDS Compiler, Clocking Wizard & System ILA" width="100%" />
+  <br/><br/>
+  [![License](https://img.shields.io/badge/License-MIT-6366F1?style=for-the-badge)](LICENSE)
+  <p><strong>فارسی</strong> | <a href="README.md">English Documentation</a></p>
+</div>
 
-[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+---
 
-**فارسی** | [English Version (`README.md`)](README.md)
+## معماری سیستم
 
-## معرفی
+```mermaid
+flowchart LR
+    CLK["clk_wiz_0 (MMCM)"] --> DDS["DDS Compiler"]
+    DDS --> ILA["System ILA"]
+```
 
-آزمایش Vivado شامل بلوک‌های DDS Compiler، Clocking Wizard و System ILA برای تولید موج و عیب‌یابی بلادرنگ روی تراشه.
+## فایل‌های کلیدی
+- `design_1.bd` و `design_1_bd.tcl`: بلوک دیزاین و اسکریپت بازسازی خودکار
+- `j2.xdc`: قیدهای سخت‌افزاری برد
+- `design_1_wrapper.v`: رپر سطح بالای Verilog
 
-**فناوری‌ها:** Vivado Block Design, DDS Compiler, System ILA, XDC
+## نحوه اجرا
+در Vivado فایل `design_1_bd.tcl` را اجرا کرده، قید `j2.xdc` را اضافه کنید و پس از تولید Bitstream در **Hardware Manager** امواج DDS را روی ILA مشاهده کنید.
 
-## نویسنده
 
-**محمدصادق قاسمی** — دانشگاه صنعتی اصفهان | گیت‌هاب: [`@mohammas3983`](https://github.com/mohammas3983)
+---
+
+<div align="center">
+  <strong>محمدصادق قاسمی</strong> — دانشگاه صنعتی اصفهان | گیت‌هاب: <a href="https://github.com/mohammas3983">@mohammas3983</a>
+</div>
 
 </div>
